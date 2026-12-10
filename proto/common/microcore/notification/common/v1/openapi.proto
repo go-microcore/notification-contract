@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package microcore.notification.common.v1;
+option go_package = "go.microcore.dev/notification-contract/gen/microcore/notification/common/v1;notificationcommonv1";
+
+import "gnostic/openapi/v3/annotations.proto";
+
+option (gnostic.openapi.v3.document) = {
+  info: {
+    title: "Microcore Notification Service"
+    version: "1.0.0"
+    description: "Notification service for the Microcore platform. Provides reliable delivery of email and Telegram messages with templating, scheduling, retries, audit trails, and searchable delivery history. Designed as shared infrastructure for operational notifications, identity verification, security flows, and other communication workflows.";
+    contact: {
+      name: "Microcore"
+      url: "https://microcore.dev"
+      email: "root@microcore.dev"
+    }
+  }
+  servers: {
+    url: "http://localhost:11100"
+    description: "Local development server"
+  }
+  components: {
+    security_schemes: {
+      additional_properties: {
+        name: "BearerAuth"
+        value: {
+          security_scheme: {
+            type: "http"
+            scheme: "bearer"
+            bearer_format: "JWT"
+            description: "JWT bearer token"
+          }
+        }
+      }
+    }
+  }
+  security: {
+    additional_properties: {
+      name: "BearerAuth"
+      value: {}
+    }
+  }
+};

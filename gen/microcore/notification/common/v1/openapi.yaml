@@ -1,0 +1,1104 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Microcore Notification Service
+    description: Notification service for the Microcore platform. Provides reliable delivery of email and Telegram messages with templating, scheduling, retries, audit trails, and searchable delivery history. Designed as shared infrastructure for operational notifications, identity verification, security flows, and other communication workflows.
+    contact:
+        name: Microcore
+        url: https://microcore.dev
+        email: root@microcore.dev
+    version: 1.0.0
+servers:
+    - url: http://localhost:11100
+      description: Local development server
+paths:
+    /notification/v1/search:
+        post:
+            tags:
+                - DeliveryService
+            summary: Search deliveries
+            operationId: DeliveryService_SearchDeliveries
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchDeliveriesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchDeliveriesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/send/email:
+        post:
+            tags:
+                - DeliveryService
+            summary: Send email
+            operationId: DeliveryService_SendEmail
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SendEmailRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SendEmailResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/send/telegram:
+        post:
+            tags:
+                - DeliveryService
+            summary: Send telegram message
+            operationId: DeliveryService_SendTelegram
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SendTelegramRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SendTelegramResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates:
+        post:
+            tags:
+                - TemplatesService
+            summary: Create template
+            operationId: TemplatesService_CreateTemplate
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateTemplateRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/folders:
+        post:
+            tags:
+                - TemplatesService
+            summary: Create template folder
+            operationId: TemplatesService_CreateFolder
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateFolderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateFolderResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/folders/search:
+        post:
+            tags:
+                - TemplatesService
+            summary: Search templates folders
+            operationId: TemplatesService_SearchFolders
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchFoldersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchFoldersResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/folders/{id}:
+        delete:
+            tags:
+                - TemplatesService
+            summary: Delete template folder
+            operationId: TemplatesService_DeleteFolder
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: uint32
+                - name: recursive
+                  in: query
+                  description: |-
+                    Delete nested folders and templates recursively.
+                     false or unset -> fail if folder is not empty.
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - TemplatesService
+            summary: Update template folder
+            operationId: TemplatesService_UpdateFolder
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: uint32
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFolderRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/search:
+        post:
+            tags:
+                - TemplatesService
+            summary: Search templates
+            operationId: TemplatesService_SearchTemplates
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SearchTemplatesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SearchTemplatesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/{id}:
+        get:
+            tags:
+                - TemplatesService
+            summary: Get template
+            operationId: TemplatesService_GetTemplate
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - TemplatesService
+            summary: Delete template
+            operationId: TemplatesService_DeleteTemplate
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - TemplatesService
+            summary: Update template
+            operationId: TemplatesService_UpdateTemplate
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateTemplateRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/{templateId}/channels/email:
+        get:
+            tags:
+                - TemplatesService
+            summary: Get email template
+            operationId: TemplatesService_GetEmailTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetEmailTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - TemplatesService
+            summary: Create email template
+            operationId: TemplatesService_CreateEmailTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateEmailTemplateRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateEmailTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - TemplatesService
+            summary: Delete email template
+            operationId: TemplatesService_DeleteEmailTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - TemplatesService
+            summary: Update email template
+            operationId: TemplatesService_UpdateEmailTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateEmailTemplateRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /notification/v1/templates/{templateId}/channels/telegram:
+        get:
+            tags:
+                - TemplatesService
+            summary: Get telegram template
+            operationId: TemplatesService_GetTelegramTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetTelegramTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - TemplatesService
+            summary: Create telegram template
+            operationId: TemplatesService_CreateTelegramTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateTelegramTemplateRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateTelegramTemplateResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - TemplatesService
+            summary: Delete telegram template
+            operationId: TemplatesService_DeleteTelegramTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - TemplatesService
+            summary: Update telegram template
+            operationId: TemplatesService_UpdateTelegramTemplate
+            parameters:
+                - name: templateId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateTelegramTemplateRequest_Data'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        CreateEmailTemplateRequest_Data:
+            required:
+                - fromEmail
+                - fromName
+                - subject
+                - htmlBody
+                - textBody
+            type: object
+            properties:
+                fromEmail:
+                    type: string
+                fromName:
+                    type: string
+                subject:
+                    type: string
+                htmlBody:
+                    type: string
+                textBody:
+                    type: string
+        CreateEmailTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/EmailTemplate'
+        CreateFolderRequest:
+            required:
+                - name
+                - description
+                - isSystem
+            type: object
+            properties:
+                name:
+                    type: string
+                parentId:
+                    type: integer
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+        CreateFolderResponse:
+            type: object
+            properties:
+                folder:
+                    $ref: '#/components/schemas/Folder'
+        CreateTelegramTemplateRequest_Data:
+            required:
+                - parseMode
+                - messageText
+            type: object
+            properties:
+                parseMode:
+                    type: string
+                messageText:
+                    type: string
+        CreateTelegramTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/TelegramTemplate'
+        CreateTemplateRequest:
+            required:
+                - id
+                - name
+                - description
+                - isSystem
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                folderId:
+                    type: integer
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+        CreateTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/Template'
+        Delivery:
+            type: object
+            properties:
+                id:
+                    type: string
+                templateId:
+                    type: string
+                channel:
+                    enum:
+                        - DELIVERY_CHANNEL_UNSPECIFIED
+                        - DELIVERY_CHANNEL_EMAIL
+                        - DELIVERY_CHANNEL_TELEGRAM
+                    type: string
+                    description: |-
+                        Invariant:
+                         - recipient must match channel
+                         - message payload must match channel
+                         - mismatch is invalid state
+                    format: enum
+                status:
+                    enum:
+                        - DELIVERY_STATUS_UNSPECIFIED
+                        - DELIVERY_STATUS_PENDING
+                        - DELIVERY_STATUS_PROCESSING
+                        - DELIVERY_STATUS_SENT
+                        - DELIVERY_STATUS_FAILED
+                    type: string
+                    format: enum
+                recipient:
+                    $ref: '#/components/schemas/Delivery_Recipient'
+                message:
+                    $ref: '#/components/schemas/Delivery_Message'
+                variables:
+                    type: object
+                metadata:
+                    type: object
+                attempts:
+                    type: integer
+                    format: uint32
+                scheduled:
+                    type: string
+                    format: date-time
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Delivery_Event'
+        Delivery_Event:
+            type: object
+            properties:
+                id:
+                    type: string
+                deliveryId:
+                    type: string
+                action:
+                    enum:
+                        - DELIVERY_ACTION_UNSPECIFIED
+                        - DELIVERY_ACTION_SENT
+                        - DELIVERY_ACTION_ERROR
+                        - DELIVERY_ACTION_RETRY
+                        - DELIVERY_ACTION_RECOVERY
+                        - DELIVERY_ACTION_PROCESSING
+                        - DELIVERY_ACTION_CREATED
+                    type: string
+                    format: enum
+                details:
+                    type: object
+                created:
+                    type: string
+                    format: date-time
+        Delivery_Message:
+            type: object
+            properties:
+                email:
+                    $ref: '#/components/schemas/Message_Email'
+                telegram:
+                    $ref: '#/components/schemas/Message_Telegram'
+        Delivery_Recipient:
+            type: object
+            properties:
+                email:
+                    $ref: '#/components/schemas/Recipient_Email'
+                telegram:
+                    $ref: '#/components/schemas/Recipient_Telegram'
+        EmailTemplate:
+            type: object
+            properties:
+                templateId:
+                    type: string
+                fromEmail:
+                    type: string
+                fromName:
+                    type: string
+                subject:
+                    type: string
+                htmlBody:
+                    type: string
+                textBody:
+                    type: string
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        Folder:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: uint32
+                name:
+                    type: string
+                parentId:
+                    type: integer
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        GetEmailTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/EmailTemplate'
+        GetTelegramTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/TelegramTemplate'
+        GetTemplateResponse:
+            type: object
+            properties:
+                template:
+                    $ref: '#/components/schemas/Template'
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        Message_Email:
+            type: object
+            properties:
+                fromEmail:
+                    type: string
+                fromName:
+                    type: string
+                subject:
+                    type: string
+                htmlBody:
+                    type: string
+                textBody:
+                    type: string
+        Message_Telegram:
+            type: object
+            properties:
+                parseMode:
+                    type: string
+                messageText:
+                    type: string
+        Recipient_Email:
+            type: object
+            properties:
+                toEmail:
+                    type: string
+        Recipient_Telegram:
+            type: object
+            properties:
+                chatId:
+                    type: string
+        SearchDeliveriesRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                templateId:
+                    type: array
+                    items:
+                        type: string
+                channel:
+                    type: array
+                    items:
+                        enum:
+                            - DELIVERY_CHANNEL_UNSPECIFIED
+                            - DELIVERY_CHANNEL_EMAIL
+                            - DELIVERY_CHANNEL_TELEGRAM
+                        type: string
+                        format: enum
+                status:
+                    type: array
+                    items:
+                        enum:
+                            - DELIVERY_STATUS_UNSPECIFIED
+                            - DELIVERY_STATUS_PENDING
+                            - DELIVERY_STATUS_PROCESSING
+                            - DELIVERY_STATUS_SENT
+                            - DELIVERY_STATUS_FAILED
+                        type: string
+                        format: enum
+                pagination:
+                    $ref: '#/components/schemas/SearchDeliveriesRequest_Pagination'
+        SearchDeliveriesRequest_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+        SearchDeliveriesResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Delivery'
+                pagination:
+                    $ref: '#/components/schemas/SearchDeliveriesResponse_Pagination'
+        SearchDeliveriesResponse_Pagination:
+            type: object
+            properties:
+                page:
+                    type: integer
+                    format: uint32
+                limit:
+                    type: integer
+                    format: uint32
+                sortBy:
+                    type: string
+                descending:
+                    type: boolean
+                total:
+                    type: string
+        SearchFoldersRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: integer
+                        format: uint32
+                name:
+                    type: array
+                    items:
+                        type: string
+                parentId:
+                    type: integer
+                    description: |-
+                        parent_id semantics:
+                         not set -> no filter
+                         0 -> root folders (NULL)
+                         >0 -> specific parent
+                    format: uint32
+                isSystem:
+                    type: boolean
+        SearchFoldersResponse:
+            type: object
+            properties:
+                folders:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Folder'
+        SearchTemplatesRequest:
+            type: object
+            properties:
+                id:
+                    type: array
+                    items:
+                        type: string
+                name:
+                    type: array
+                    items:
+                        type: string
+                folderId:
+                    type: integer
+                    description: |-
+                        folder_id semantics:
+                         not set -> no filter
+                         0 -> root folder (NULL)
+                         >0 -> specific folder
+                    format: uint32
+                isSystem:
+                    type: boolean
+        SearchTemplatesResponse:
+            type: object
+            properties:
+                templates:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Template'
+        SendEmailRequest:
+            required:
+                - id
+                - templateId
+                - toEmail
+                - scheduled
+            type: object
+            properties:
+                id:
+                    type: string
+                templateId:
+                    type: string
+                toEmail:
+                    type: string
+                variables:
+                    type: object
+                metadata:
+                    type: object
+                scheduled:
+                    type: string
+                    format: date-time
+        SendEmailResponse:
+            type: object
+            properties:
+                delivery:
+                    $ref: '#/components/schemas/Delivery'
+        SendTelegramRequest:
+            required:
+                - id
+                - templateId
+                - chatId
+                - scheduled
+            type: object
+            properties:
+                id:
+                    type: string
+                templateId:
+                    type: string
+                chatId:
+                    type: string
+                variables:
+                    type: object
+                metadata:
+                    type: object
+                scheduled:
+                    type: string
+                    format: date-time
+        SendTelegramResponse:
+            type: object
+            properties:
+                delivery:
+                    $ref: '#/components/schemas/Delivery'
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+        TelegramTemplate:
+            type: object
+            properties:
+                templateId:
+                    type: string
+                parseMode:
+                    type: string
+                messageText:
+                    type: string
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        Template:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                folderId:
+                    type: integer
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                channels:
+                    $ref: '#/components/schemas/Template_Channels'
+                updated:
+                    type: string
+                    format: date-time
+                created:
+                    type: string
+                    format: date-time
+        Template_Channels:
+            type: object
+            properties:
+                email:
+                    $ref: '#/components/schemas/EmailTemplate'
+                telegram:
+                    $ref: '#/components/schemas/TelegramTemplate'
+        UpdateEmailTemplateRequest_Data:
+            type: object
+            properties:
+                fromEmail:
+                    type: string
+                fromName:
+                    type: string
+                subject:
+                    type: string
+                htmlBody:
+                    type: string
+                textBody:
+                    type: string
+        UpdateFolderRequest_Data:
+            type: object
+            properties:
+                name:
+                    type: string
+                parentId:
+                    type: integer
+                    description: |-
+                        parent_id semantics:
+                         not set -> no update
+                         0 -> move to root (NULL)
+                         >0 -> set parent
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+        UpdateTelegramTemplateRequest_Data:
+            type: object
+            properties:
+                parseMode:
+                    type: string
+                messageText:
+                    type: string
+        UpdateTemplateRequest_Data:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                folderId:
+                    type: integer
+                    description: |-
+                        folder_id semantics:
+                         not set -> no update
+                         0 -> move to root folder (NULL)
+                         >0 -> set folder
+                    format: uint32
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+    securitySchemes:
+        BearerAuth:
+            type: http
+            description: JWT bearer token
+            scheme: bearer
+            bearerFormat: JWT
+security:
+    - BearerAuth: []
+tags:
+    - name: DeliveryService
+    - name: TemplatesService

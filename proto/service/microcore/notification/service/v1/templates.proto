@@ -1,0 +1,691 @@
+syntax = "proto3";
+
+package microcore.notification.service.v1;
+option go_package = "go.microcore.dev/notification-contract/gen/microcore/notification/service/v1;notificationservicev1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service TemplatesService {
+  option (microcore.controller.common.v1.namespace) = "Templates";
+
+  // Folders
+
+  rpc CreateFolder (CreateFolderRequest) returns (CreateFolderResponse) {
+    option (microcore.controller.common.v1.resource) = "Folder";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates/folders"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create template folder"
+    };
+  }
+
+  rpc SearchFolders (SearchFoldersRequest) returns (SearchFoldersResponse) {
+    option (microcore.controller.common.v1.resource) = "Folder";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates/folders/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search templates folders"
+    };
+  }
+
+  rpc UpdateFolder (UpdateFolderRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Folder";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/notification/v1/templates/folders/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update template folder"
+    };
+  }
+
+  rpc DeleteFolder (DeleteFolderRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Folder";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/notification/v1/templates/folders/{id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete template folder"
+    };
+  }
+
+  // Templates
+
+  rpc CreateTemplate (CreateTemplateRequest) returns (CreateTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "Template";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create template"
+    };
+  }
+
+  rpc SearchTemplates (SearchTemplatesRequest) returns (SearchTemplatesResponse) {
+    option (microcore.controller.common.v1.resource) = "Template";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates/search"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search templates"
+    };
+  }
+
+  rpc GetTemplate (GetTemplateRequest) returns (GetTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "Template";
+    option (microcore.controller.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      get: "/notification/v1/templates/{id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get template"
+    };
+  }
+
+  rpc UpdateTemplate (UpdateTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Template";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/notification/v1/templates/{id}"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update template"
+    };
+  }
+
+  rpc DeleteTemplate (DeleteTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "Template";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/notification/v1/templates/{id}"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete template"
+    };
+  }
+
+  // Email templates
+
+  rpc CreateEmailTemplate (CreateEmailTemplateRequest) returns (CreateEmailTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "EmailTemplate";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates/{template_id}/channels/email"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create email template"
+    };
+  }
+
+  rpc GetEmailTemplate (GetEmailTemplateRequest) returns (GetEmailTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "EmailTemplate";
+    option (microcore.controller.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      get: "/notification/v1/templates/{template_id}/channels/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get email template"
+    };
+  }
+
+  rpc UpdateEmailTemplate (UpdateEmailTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "EmailTemplate";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/notification/v1/templates/{template_id}/channels/email"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update email template"
+    };
+  }
+
+  rpc DeleteEmailTemplate (DeleteEmailTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "EmailTemplate";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/notification/v1/templates/{template_id}/channels/email"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete email template"
+    };
+  }
+
+  // Telegram templates
+
+  rpc CreateTelegramTemplate (CreateTelegramTemplateRequest) returns (CreateTelegramTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "TelegramTemplate";
+    option (microcore.controller.common.v1.action) = "Create";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/templates/{template_id}/channels/telegram"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Create telegram template"
+    };
+  }
+
+  rpc GetTelegramTemplate (GetTelegramTemplateRequest) returns (GetTelegramTemplateResponse) {
+    option (microcore.controller.common.v1.resource) = "TelegramTemplate";
+    option (microcore.controller.common.v1.action) = "Get";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      get: "/notification/v1/templates/{template_id}/channels/telegram"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Get telegram template"
+    };
+  }
+
+  rpc UpdateTelegramTemplate (UpdateTelegramTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "TelegramTemplate";
+    option (microcore.controller.common.v1.action) = "Update";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      patch: "/notification/v1/templates/{template_id}/channels/telegram"
+      body: "data"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Update telegram template"
+    };
+  }
+
+  rpc DeleteTelegramTemplate (DeleteTelegramTemplateRequest) returns (google.protobuf.Empty) {
+    option (microcore.controller.common.v1.resource) = "TelegramTemplate";
+    option (microcore.controller.common.v1.action) = "Delete";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      delete: "/notification/v1/templates/{template_id}/channels/telegram"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Delete telegram template"
+    };
+  }
+}
+
+message Folder {
+  uint32 id = 1;
+  string name = 2;
+  optional uint32 parent_id = 3;
+  string description = 4;
+  bool is_system = 5;
+  
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+}
+
+message Template {
+  message Channels {
+    EmailTemplate email = 1;
+    TelegramTemplate telegram = 2;
+  }
+
+  string id = 1;
+  string name = 2;
+  optional uint32 folder_id = 3;
+  string description = 4;
+  bool is_system = 5;
+  Channels channels = 6;
+
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+}
+
+message EmailTemplate {
+  string template_id = 1;
+  string from_email = 2;
+  string from_name = 3;
+  string subject = 4;
+  string html_body = 5;
+  string text_body = 6;
+
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+}
+
+message TelegramTemplate {
+  string template_id = 1;
+  string parse_mode = 2;
+  string message_text = 3;
+
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+}
+
+// Requests
+
+message CreateFolderRequest {
+  string name = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  optional uint32 parent_id = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  string description = 3 
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool is_system = 4 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchFoldersRequest {
+  repeated uint32 id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string name = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  // parent_id semantics:
+  // not set -> no filter
+  // 0 -> root folders (NULL)
+  // >0 -> specific parent
+  optional uint32 parent_id = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  optional bool is_system = 4
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message UpdateFolderRequest {
+  message Data {
+    optional string name = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    // parent_id semantics:
+    // not set -> no update
+    // 0 -> move to root (NULL)
+    // >0 -> set parent
+    optional uint32 parent_id = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string description = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional bool is_system = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  uint32 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteFolderRequest {
+  uint32 id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  // Delete nested folders and templates recursively.
+  // false or unset -> fail if folder is not empty.
+  optional bool recursive = 2
+      [(google.api.field_behavior) = OPTIONAL];
+}
+
+message CreateTemplateRequest {
+  string id = 1 
+    [(google.api.field_behavior) = REQUIRED];
+
+  string name = 2 
+    [(google.api.field_behavior) = REQUIRED];
+
+  optional uint32 folder_id = 3 
+    [(google.api.field_behavior) = OPTIONAL];
+
+  string description = 4 
+    [(google.api.field_behavior) = REQUIRED];
+
+  bool is_system = 5 
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchTemplatesRequest {
+  repeated string id = 1 
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string name = 2 
+    [(google.api.field_behavior) = OPTIONAL];
+  
+  // folder_id semantics:
+  // not set -> no filter
+  // 0 -> root folder (NULL)
+  // >0 -> specific folder
+  optional uint32 folder_id = 3 
+    [(google.api.field_behavior) = OPTIONAL];
+
+  optional bool is_system = 4 
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+message GetTemplateRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateTemplateRequest {
+  message Data {
+    optional string id = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string name = 2
+      [(google.api.field_behavior) = OPTIONAL];
+  
+    // folder_id semantics:
+    // not set -> no update
+    // 0 -> move to root folder (NULL)
+    // >0 -> set folder
+    optional uint32 folder_id = 3 
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string description = 4 
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional bool is_system = 5 
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteTemplateRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateEmailTemplateRequest {
+  message Data {
+    string from_email = 1
+      [(google.api.field_behavior) = REQUIRED];
+
+    string from_name = 2
+      [(google.api.field_behavior) = REQUIRED];
+
+    string subject = 3
+      [(google.api.field_behavior) = REQUIRED];
+
+    string html_body = 4
+      [(google.api.field_behavior) = REQUIRED];
+
+    string text_body = 5
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetEmailTemplateRequest {
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateEmailTemplateRequest {
+  message Data {
+    optional string from_email = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string from_name = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string subject = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string html_body = 4
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string text_body = 5
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteEmailTemplateRequest {
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message CreateTelegramTemplateRequest {
+  message Data {
+    string parse_mode = 1
+      [(google.api.field_behavior) = REQUIRED];
+
+    string message_text = 2
+      [(google.api.field_behavior) = REQUIRED];
+  }
+
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message GetTelegramTemplateRequest {
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message UpdateTelegramTemplateRequest {
+  message Data {
+    optional string parse_mode = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    optional string message_text = 2
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  string template_id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  Data data = 2
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message DeleteTelegramTemplateRequest {
+  string template_id = 1;
+}
+
+// Responses
+
+message CreateFolderResponse {
+  Folder folder = 1;
+}
+
+message SearchFoldersResponse {
+  repeated Folder folders = 1;
+}
+
+message CreateTemplateResponse {
+  Template template = 1;
+}
+
+message SearchTemplatesResponse {
+  repeated Template templates = 1;
+}
+
+message GetTemplateResponse {
+  Template template = 1;
+}
+
+message CreateEmailTemplateResponse {
+  EmailTemplate template = 1;
+}
+
+message GetEmailTemplateResponse {
+  EmailTemplate template = 1;
+}
+
+message CreateTelegramTemplateResponse {
+  TelegramTemplate template = 1;
+}
+
+message GetTelegramTemplateResponse {
+  TelegramTemplate template = 1;
+}

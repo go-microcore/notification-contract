@@ -1,0 +1,266 @@
+syntax = "proto3";
+
+package microcore.notification.service.v1;
+option go_package = "go.microcore.dev/notification-contract/gen/microcore/notification/service/v1;notificationservicev1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+import "google/rpc/status.proto"; 
+import "google/rpc/error_details.proto";
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "microcore/controller/common/v1/annotations.proto";
+import "microcore/auth/common/v1/annotations.proto";
+
+service DeliveryService {
+  option (microcore.controller.common.v1.namespace) = "Delivery";
+
+  rpc SendEmail (SendEmailRequest) returns (SendEmailResponse) {
+    option (microcore.controller.common.v1.resource) = "Email";
+    option (microcore.controller.common.v1.action) = "Send";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/send/email"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Send email"
+    };
+  }
+
+  rpc SendTelegram (SendTelegramRequest) returns (SendTelegramResponse) {
+    option (microcore.controller.common.v1.resource) = "Telegram";
+    option (microcore.controller.common.v1.action) = "Send";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/send/telegram"
+      body: "*"
+    };
+
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Send telegram message"
+    };
+  }
+
+  rpc SearchDeliveries (SearchDeliveriesRequest) returns (SearchDeliveriesResponse) {
+    option (microcore.controller.common.v1.resource) = "Delivery";
+    option (microcore.controller.common.v1.action) = "Search";
+
+    option (microcore.auth.common.v1.policy) = {
+      access: POLICY_ACCESS_PROTECTED,
+      require_mfa: POLICY_REQUIRE_MFA_YES,
+      token_type: POLICY_TOKEN_TYPE_ANY,
+    };
+
+    option (google.api.http) = {
+      post: "/notification/v1/search"
+      body: "*"
+    };
+    
+    option (gnostic.openapi.v3.operation) = {
+      summary: "Search deliveries"
+    };
+  }
+}
+
+enum DeliveryChannel {
+  DELIVERY_CHANNEL_UNSPECIFIED = 0;
+  DELIVERY_CHANNEL_EMAIL = 1;
+  DELIVERY_CHANNEL_TELEGRAM = 2;
+}
+
+enum DeliveryStatus {
+  DELIVERY_STATUS_UNSPECIFIED = 0;
+  DELIVERY_STATUS_PENDING = 1;
+  DELIVERY_STATUS_PROCESSING = 2;
+  DELIVERY_STATUS_SENT = 3;
+  DELIVERY_STATUS_FAILED = 4;
+}
+
+enum DeliveryAction {
+  DELIVERY_ACTION_UNSPECIFIED = 0;
+  DELIVERY_ACTION_SENT = 1;
+  DELIVERY_ACTION_ERROR = 2;
+  DELIVERY_ACTION_RETRY = 3;
+  DELIVERY_ACTION_RECOVERY = 4;
+  DELIVERY_ACTION_PROCESSING = 5;
+  DELIVERY_ACTION_CREATED = 6;
+}
+
+message Delivery {
+  message Recipient {
+    message Email {
+      string to_email = 1;
+    }
+
+    message Telegram {
+      int64 chat_id = 1;
+    }
+
+    oneof target {
+      Email email = 1;
+      Telegram telegram = 2;
+    }
+  }
+
+  message Message {
+    message Email {
+      string from_email = 1;
+      string from_name = 2;
+      string subject = 3;
+      string html_body = 4;
+      string text_body = 5;
+    }
+
+    message Telegram {
+      string parse_mode = 1;
+      string message_text = 2;
+    }
+
+    oneof payload {
+      Email email = 1;
+      Telegram telegram = 2;
+    }
+  }
+
+  message Event {
+    int64 id = 1;
+    string delivery_id = 2;
+    DeliveryAction action = 3;
+    google.protobuf.Struct details = 4;
+
+    google.protobuf.Timestamp created = 101;
+  }
+
+  string id = 1;
+  string template_id = 2;
+
+  // Invariant:
+  // - recipient must match channel
+  // - message payload must match channel
+  // - mismatch is invalid state
+  DeliveryChannel channel = 3;
+
+  DeliveryStatus status = 4;
+  Recipient recipient = 5;
+  Message message = 6;
+  google.protobuf.Struct variables = 7;
+  google.protobuf.Struct metadata = 8;
+  uint32 attempts = 9;
+  google.protobuf.Timestamp scheduled = 10;
+
+  google.protobuf.Timestamp updated = 100;
+  google.protobuf.Timestamp created = 101;
+
+  repeated Event events = 200;
+}
+
+// Requests 
+
+message SendEmailRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string template_id = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  string to_email = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  google.protobuf.Struct variables = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  google.protobuf.Struct metadata = 5
+    [(google.api.field_behavior) = OPTIONAL];
+
+  google.protobuf.Timestamp scheduled = 6
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SendTelegramRequest {
+  string id = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  string template_id = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  int64 chat_id = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  google.protobuf.Struct variables = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  google.protobuf.Struct metadata = 5
+    [(google.api.field_behavior) = OPTIONAL];
+
+  google.protobuf.Timestamp scheduled = 6
+    [(google.api.field_behavior) = REQUIRED];
+}
+
+message SearchDeliveriesRequest {
+  message Pagination {
+    uint32 page = 1
+      [(google.api.field_behavior) = OPTIONAL];
+
+    uint32 limit = 2
+      [(google.api.field_behavior) = OPTIONAL];
+
+    string sort_by = 3
+      [(google.api.field_behavior) = OPTIONAL];
+
+    bool descending = 4
+      [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  repeated string id = 1
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated string template_id = 2
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated DeliveryChannel channel = 3
+    [(google.api.field_behavior) = OPTIONAL];
+
+  repeated DeliveryStatus status = 4
+    [(google.api.field_behavior) = OPTIONAL];
+
+  Pagination pagination = 100
+    [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Responses
+
+message SendEmailResponse {
+  Delivery delivery = 1;
+}
+
+message SendTelegramResponse {
+  Delivery delivery = 1;
+}
+
+message SearchDeliveriesResponse {
+  message Pagination {
+    uint32 page = 1;
+    uint32 limit = 2;
+    string sort_by = 3;
+    bool descending = 4;
+    uint64 total = 5;
+  }
+
+  repeated Delivery items = 1;
+  Pagination pagination = 100;
+}

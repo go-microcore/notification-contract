@@ -1,0 +1,27 @@
+version: v2
+
+modules:
+  - path: proto/common
+    name: buf.build/microcorelab/notification-common
+  - path: proto/service
+    name: buf.build/microcorelab/notification-service
+
+deps:
+  - buf.build/googleapis/googleapis
+  - buf.build/gnostic/gnostic
+  - buf.build/microcorelab/controller-common:v1.1.0
+  - buf.build/microcorelab/auth-common:v1.1.0
+
+lint:
+  use:
+    - STANDARD
+  except:
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_RESPONSE_STANDARD_NAME
+    - ENUM_VALUE_PREFIX
+  rpc_allow_google_protobuf_empty_responses: true
+  rpc_allow_google_protobuf_empty_requests: true
+
+breaking:
+  use:
+    - FILE

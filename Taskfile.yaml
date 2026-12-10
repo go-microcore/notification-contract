@@ -1,0 +1,36 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Run gen
+    cmds:
+      - task: gen
+
+  update:
+    desc: Update Buf deps
+    cmds:
+      - go tool buf dep update
+
+  gen:
+    desc: Generates code, OpenAPI specs and descriptors from Buf-managed Protobuf schemas
+    cmds:
+      - go tool buf generate
+      - |
+        for path in proto/service/microcore/notification/service/*; do
+          if [ -d "$path" ]; then
+            version=$(basename "$path")
+            output="gen/microcore/notification/common/${version}"
+            openapi="proto/common/microcore/notification/common/${version}/openapi.proto"
+
+            go tool buf generate \
+              --template buf.gen.common.yaml \
+              --path "$path" \
+              --path "$openapi" \
+              -o "$output"
+
+            go tool buf build proto/service \
+              --path "$path" \
+              --as-file-descriptor-set \
+              -o "${output}/descriptor.pb"
+          fi
+        done
